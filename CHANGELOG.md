@@ -2,6 +2,9 @@
 
 All notable changes to this skill. Rule IDs are stable: new rules get new numbers, retired rules are never reused.
 
+## 1.5.0 — 2026-12-10
+- "Building backend logic" adds a cleanup step: after the work, delete every unused element and resolve every TrueChange warning in the modules you changed (public elements only after `getReferrers` shows no consumer), republish, and report any warning left with the reason.
+
 ## 1.4.0 — 2026-11-22
 Cross-skill review: recent OutSystems changes (Convert to Reactive GA, Performance Analytics Beta, OutSystems UI 3.0 GA, Code Quality as the current name of AI Mentor Studio, O11 MCP contract 2 and governance) and lessons from agent-driven projects.
 - New rules: `BSC-12`, `BLG-13`.

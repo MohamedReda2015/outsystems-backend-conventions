@@ -3,7 +3,7 @@ name: outsystems-backend-conventions
 description: Build, refactor, review and troubleshoot OutSystems server logic, entities, queries, transactions, integrations and background jobs in O11 or ODC. Includes SQL and inventory checks. Use for backend implementation; verify the platform and installed contracts before applying version-specific guidance.
 license: MIT
 metadata:
-  version: 1.4.0
+  version: 1.5.0
   updated: "2026-11-22"
   platform: OutSystems 11 (server side of Reactive Web, Mobile, Traditional Web) and ODC
   agent-independent: "true"
@@ -176,7 +176,8 @@ No `Action1`, `ServerAction2`, `SQL1`, `Structure1`, `Param1` (`BNM-02`). Every 
    node scripts/check-backend.mjs <inventory.json> [--style pascal] [--json]
    ```
 6. **Verify on the platform** (`BLL-01`): publish when authorized, read the element back, check TrueChange, then exercise happy path, invalid input, missing role, another user's record, double submit, and an integration timeout. Report what you saw, not what you wrote.
-7. Finish with the build report from the architecture skill (`build-report.md` in the architecture skill’s templates directory when installed; otherwise report the evidence stages and remaining work from this skill’s templates).
+7. **Clean up before you finish**: in every module you changed, delete every unused element (actions, structures, variables, parameters, aggregates, SQL nodes, references and dependencies that nothing uses) and resolve every TrueChange warning. Before deleting a public element, confirm with `getReferrers` that no other module consumes it. Clean only the modules this work touched, never other teams' modules. Republish, then report any warning you could not resolve and why.
+8. Finish with the build report from the architecture skill (`build-report.md` in the architecture skill’s templates directory when installed; otherwise report the evidence stages and remaining work from this skill’s templates).
 
 ### Reviewing
 1. Step 0, then run both scripts on what you can export.
