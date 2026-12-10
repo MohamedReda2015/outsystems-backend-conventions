@@ -3,7 +3,7 @@ name: outsystems-backend-conventions
 description: Build, refactor, review and troubleshoot OutSystems server logic, entities, queries, transactions, integrations and background jobs in O11 or ODC. Includes SQL and inventory checks. Use for backend implementation; verify the platform and installed contracts before applying version-specific guidance.
 license: MIT
 metadata:
-  version: 1.8.0
+  version: 1.9.0
   updated: "2026-11-22"
   platform: OutSystems 11 (server side of Reactive Web, Mobile, Traditional Web) and ODC
   agent-independent: "true"
@@ -101,7 +101,7 @@ Dependencies always point down; a `_CS` never consumes BL, Sync, API or Eng (`AR
 
 No `Action1`, `ServerAction2`, `SQL1`, `Structure1`, `Param1` (`BNM-02`). Every public element and parameter has a Description (`HSE-06`).
 
-**Module hygiene (`BNM-09`…`BNM-15`, `references/naming-and-structure.md` §8):** every Server and Service Action in a named folder (no root-level logic, BL above all); alerts and confirmations through the SweetAlert Forge component, no custom JS copies; no Entity Diagrams; fonts, CSS and all classes only in the Front_End theme; no screens, login page or favicon in CW; no empty folders; translations through OutSystems Multilingual locales (en-US, ar-AE), never resource JSON files.
+**Module hygiene (`BNM-09`…`BNM-16`, `references/naming-and-structure.md` §8):** every Server and Service Action in a named folder (no root-level logic, BL above all); folders named after the entities, each element in the folder of the entity closest to its name (`BNM-16`); alerts and confirmations through the SweetAlert Forge component, no custom JS copies; no Entity Diagrams; fonts, CSS and all classes only in the Front_End theme; no screens, login page or favicon in CW; no empty folders; translations through OutSystems Multilingual locales (en-US, ar-AE), never resource JSON files.
 
 ### 2. Business logic: thin door, fat room (`references/business-logic.md`)
 - A public BL action does four things only: **authorize → validate → call `_Logic` → map to a Structure** (`BLG-01`).
@@ -182,7 +182,7 @@ No `Action1`, `ServerAction2`, `SQL1`, `Structure1`, `Param1` (`BNM-02`). Every 
    node scripts/check-backend.mjs <inventory.json> [--style pascal] [--json]
    ```
 6. **Verify on the platform** (`BLL-01`): publish when authorized, read the element back, check TrueChange, then exercise happy path, invalid input, missing role, another user's record, double submit, and an integration timeout. Report what you saw, not what you wrote.
-7. **Clean up before you finish**: in every module you changed, apply the module hygiene rules (`BNM-09`…`BNM-15`), delete every unused element (actions, structures, variables, parameters, aggregates, SQL nodes, references and dependencies that nothing uses) and resolve every TrueChange warning. Before deleting a public element, confirm with `getReferrers` that no other module consumes it. Clean only the modules this work touched, never other teams' modules. Republish, then report any warning you could not resolve and why.
+7. **Clean up before you finish**: in every module you changed, apply the module hygiene rules (`BNM-09`…`BNM-16`), delete every unused element (actions, structures, variables, parameters, aggregates, SQL nodes, references and dependencies that nothing uses) and resolve every TrueChange warning. Before deleting a public element, confirm with `getReferrers` that no other module consumes it. Clean only the modules this work touched, never other teams' modules. Republish, then report any warning you could not resolve and why.
 8. Finish with the build report from the architecture skill (`build-report.md` in the architecture skill’s templates directory when installed; otherwise report the evidence stages and remaining work from this skill’s templates).
 
 ### Reviewing

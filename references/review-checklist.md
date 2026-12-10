@@ -21,6 +21,7 @@ Every rule has an ID, a severity and a check. Cite the ID in findings. IDs are s
 | BNM-11 | Minor | No Entity Diagrams in any module; delete them |
 | BNM-12 | Major | Fonts, CSS and every style class live only in the Front_End module's theme; none in CW, BL, CS or any other module |
 | BNM-13 | Major | CW has no screens: no login page or leftover template screens (delete them with everything only they use), and no favicon |
+| BNM-16 | Major | Folders are named after the module's entities (e.g. `Request`, `RequestAudit`, `NotificationDispatch`), and each action, Structure or other element goes in the folder of the entity its name is closest to (`Request_Submit` → `Request`; `RequestAudit_GetByRequestId` → `RequestAudit`) |
 | BNM-14 | Minor | No empty folders; delete them |
 | BNM-15 | Major | Texts are translated with OutSystems Multilingual (locales such as en-US and ar-AE); no resource JSON files or a Resources folder used as a translation store |
 | BNM-08 | Minor | Exposed REST resources: plural nouns, no verbs in paths, version first (`/v1/requests`), `limit`/`offset` paging, few status codes, one structured error body |

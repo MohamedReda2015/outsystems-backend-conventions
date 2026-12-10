@@ -2,6 +2,9 @@
 
 All notable changes to this skill. Rule IDs are stable: new rules get new numbers, retired rules are never reused.
 
+## 1.9.0 — 2026-12-10
+- New rule `BNM-16`: folders are named after the module's entities, and each element goes in the folder of the entity its name is closest to.
+
 ## 1.8.0 — 2026-12-10
 - New module hygiene rules `BNM-09`…`BNM-15`: every Server/Service Action in a named folder; SweetAlert Forge component instead of custom JS; no Entity Diagrams; fonts, CSS and classes only in the Front_End theme; no screens, login page or favicon in CW; no empty folders; OutSystems Multilingual locales instead of resource JSON files. Added to SKILL.md, `references/naming-and-structure.md` §8, the review checklist and the cleanup step.
 
