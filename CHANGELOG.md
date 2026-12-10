@@ -2,6 +2,9 @@
 
 All notable changes to this skill. Rule IDs are stable: new rules get new numbers, retired rules are never reused.
 
+## 1.10.0 — 2026-12-10
+- New rule `BNM-17`: every consumed API lives in its own `<Name>_IS` module and every exposed API in its own `<Name>_API` module, never in CS, BL, CW or Front_End.
+
 ## 1.9.0 — 2026-12-10
 - New rule `BNM-16`: folders are named after the module's entities, and each element goes in the folder of the entity its name is closest to.
 

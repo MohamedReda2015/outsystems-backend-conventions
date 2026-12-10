@@ -112,7 +112,7 @@ Raises: NotFoundException, ValidationException. Returns ActionResult codes: REQ_
 [commit transaction]   ← only when it commits (DAT-12)
 ```
 
-## 8. Module hygiene (`BNM-09`…`BNM-16`)
+## 8. Module hygiene (`BNM-09`…`BNM-17`)
 House rules for every module, applied at build time and in the cleanup step (SKILL.md, Building step 7):
 - **BNM-09** (Major): Every Server Action and Service Action (and every other logic element) sits in a named folder by concept or kind; nothing at the root of Logic, in BL above all.
 - **BNM-10** (Major): Use the installed SweetAlert Forge component's actions for alerts and confirmations; no custom JavaScript files, scripts or wrappers that duplicate it.
@@ -120,5 +120,6 @@ House rules for every module, applied at build time and in the cleanup step (SKI
 - **BNM-12** (Major): Fonts, CSS and every style class live only in the Front_End module's theme; none in CW, BL, CS or any other module.
 - **BNM-13** (Major): CW has no screens: no login page or leftover template screens (delete them with everything only they use), and no favicon.
 - **BNM-16** (Major): Folders are named after the module's entities (e.g. `Request`, `RequestAudit`, `NotificationDispatch`), and each action, Structure or other element goes in the folder of the entity its name is closest to (`Request_Submit` → `Request`; `RequestAudit_GetByRequestId` → `RequestAudit`).
+- **BNM-17** (Major): Every consumed API (REST/SOAP) lives in its own `<Name>_IS` module and every exposed API in its own `<Name>_API` module; never consume or expose an API in CS, BL, CW or Front_End (`BIN-01`, `BIN-07`).
 - **BNM-14** (Minor): No empty folders; delete them.
 - **BNM-15** (Major): Texts are translated with OutSystems Multilingual (locales such as en-US and ar-AE); no resource JSON files or a Resources folder used as a translation store.
