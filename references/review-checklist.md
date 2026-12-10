@@ -16,6 +16,13 @@ Every rule has an ID, a severity and a check. Cite the ID in findings. IDs are s
 | BNM-05 | Minor | Structures `<Concept><Purpose>`; IS structures `<Concept>_IS_<Purpose>`; no generated names outside the IS `[inv]` |
 | BNM-06 | Minor | Suffix/prefix conventions: `_Logic`, `_Mock`, `V2`, `Timer_` (used only by its timer) `[inv]` |
 | BNM-07 | Minor | Parameters and variables named by meaning; identifiers `<Entity>Id` typed as entity identifiers; mandatory marked `[inv]` |
+| BNM-09 | Major | Every Server Action and Service Action (and every other logic element) sits in a named folder by concept or kind; nothing at the root of Logic, in BL above all |
+| BNM-10 | Major | Use the installed SweetAlert Forge component's actions for alerts and confirmations; no custom JavaScript files, scripts or wrappers that duplicate it |
+| BNM-11 | Minor | No Entity Diagrams in any module; delete them |
+| BNM-12 | Major | Fonts, CSS and every style class live only in the Front_End module's theme; none in CW, BL, CS or any other module |
+| BNM-13 | Major | CW has no screens: no login page or leftover template screens (delete them with everything only they use), and no favicon |
+| BNM-14 | Minor | No empty folders; delete them |
+| BNM-15 | Major | Texts are translated with OutSystems Multilingual (locales such as en-US and ar-AE); no resource JSON files or a Resources folder used as a translation store |
 | BNM-08 | Minor | Exposed REST resources: plural nouns, no verbs in paths, version first (`/v1/requests`), `limit`/`offset` paging, few status codes, one structured error body |
 
 ## BLG — Business logic (business-logic.md)

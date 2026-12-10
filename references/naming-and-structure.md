@@ -10,6 +10,7 @@ Rules: `BNM-01` … `BNM-08`. Module placement rules (ARC, HSE) belong to the ar
 5. Entities and attributes
 6. Exceptions, roles, site properties, timers
 7. Descriptions
+8. Module hygiene
 
 ## 1. Where each backend element lives
 | Element | Module | Layer | Notes |
@@ -110,3 +111,13 @@ Every public action, Structure, attribute, parameter, entity, exception and site
 Raises: NotFoundException, ValidationException. Returns ActionResult codes: REQ_LOCKED, REQ_EXPIRED.
 [commit transaction]   ← only when it commits (DAT-12)
 ```
+
+## 8. Module hygiene (`BNM-09`…`BNM-15`)
+House rules for every module, applied at build time and in the cleanup step (SKILL.md, Building step 7):
+- **BNM-09** (Major): Every Server Action and Service Action (and every other logic element) sits in a named folder by concept or kind; nothing at the root of Logic, in BL above all.
+- **BNM-10** (Major): Use the installed SweetAlert Forge component's actions for alerts and confirmations; no custom JavaScript files, scripts or wrappers that duplicate it.
+- **BNM-11** (Minor): No Entity Diagrams in any module; delete them.
+- **BNM-12** (Major): Fonts, CSS and every style class live only in the Front_End module's theme; none in CW, BL, CS or any other module.
+- **BNM-13** (Major): CW has no screens: no login page or leftover template screens (delete them with everything only they use), and no favicon.
+- **BNM-14** (Minor): No empty folders; delete them.
+- **BNM-15** (Major): Texts are translated with OutSystems Multilingual (locales such as en-US and ar-AE); no resource JSON files or a Resources folder used as a translation store.
