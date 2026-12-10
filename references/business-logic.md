@@ -12,7 +12,7 @@ Rules: `BLG-01` … `BLG-10`, `BTX-01` … `BTX-07`. Builds on the architecture 
 7. Idempotency
 8. State transitions and workflows
 9. Read actions and pagination
-10. Functions, reuse and flow style (10b Convert to Reactive, 10c fixed layer chain)
+10. Functions, reuse and flow style (10b Convert to Reactive, 10c fixed layer chain, 10d report bad dependencies)
 11. ODC notes
 
 ## 1. The anatomy of a public BL action (`BLG-01`)
@@ -154,6 +154,14 @@ The `_BL` ↔ `_CW` contract is made of BL Structures only:
 - the `_BL` maps entity records to Structures (`<Concept>_Map<From>To<To>`) before returning, and maps Structures to CRUD calls on the way in (`BLG-03`).
 
 When a `_CW` needs data that no BL action returns, add a BL read action with its own Structure; never add a CS reference to the `_CW`.
+
+## 10d. Report bad dependencies (`BLG-15`)
+On every build, change or review, check the references of the applications and modules involved and report to the user every dependency of these three kinds, at application level and at module level, including ones that were there before your work:
+- **Cyclic**: two or more modules or apps that reference each other directly or through a chain (A → B → C → A).
+- **Side**: a reference between modules or apps on the same layer that the canvas forbids (End-User → End-User; a strong reference between Core apps of different teams).
+- **Upward**: a lower layer referencing a higher one (CS → BL, BL → CW, CW → Front_End; Foundation → Core; Core → End-User).
+
+For each one report: level (application or module), the two names, the direction (who references whom) and the kind. Use `getReferrers`, the module references, or `scripts/check-backend.mjs` / the architecture skill's validator when an inventory is available. Report only: do not restructure or republish another team's module or app unless the user asks.
 
 ## 11. ODC notes
 ODC has no modules: the units are **apps** (Web, Mobile, Workflow, Agentic) and **libraries**. The same intent applies, with these differences (official *ODC for O11 developers*, *Service actions*, *Implement events*, *Use timers*):

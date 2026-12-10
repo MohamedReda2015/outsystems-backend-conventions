@@ -2,6 +2,9 @@
 
 All notable changes to this skill. Rule IDs are stable: new rules get new numbers, retired rules are never reused.
 
+## 1.7.0 — 2026-12-10
+- New rule `BLG-15` (Blocker): on every build, change or review, report to the user every cyclic, side or upward dependency at application and module level (level, names, direction, kind), pre-existing ones included; report only, no changes to other teams' modules without a go-ahead. Added to SKILL.md, `references/business-logic.md` §10d and the review checklist.
+
 ## 1.6.0 — 2026-12-10
 - New rule `BLG-14` (Blocker): the fixed layer chain BL → CS, CW → BL only, Front_End → CW only, never reversed, skipped or reordered; the CW ↔ BL contract uses purpose-built BL Structures only, with no entity or entity-record types in the signatures the CW calls. Added to SKILL.md, `references/business-logic.md` §10c and the review checklist.
 
