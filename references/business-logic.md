@@ -12,7 +12,7 @@ Rules: `BLG-01` … `BLG-10`, `BTX-01` … `BTX-07`. Builds on the architecture 
 7. Idempotency
 8. State transitions and workflows
 9. Read actions and pagination
-10. Functions, reuse and flow style
+10. Functions, reuse and flow style (10b Convert to Reactive, 10c fixed layer chain)
 11. ODC notes
 
 ## 1. The anatomy of a public BL action (`BLG-01`)
@@ -144,6 +144,16 @@ A For Each is for **doing work** on each item; one that only searches, checks or
 
 ## 10b. After Convert to Reactive (`BLG-13`)
 Service Studio's GA **Convert to Reactive** clones a Traditional module and converts it. Server code that ran inside screen preparations becomes BL read actions called by data actions, and server actions the Reactive UI now calls become REST endpoints: give each the authorize → validate → `_Logic` → map shape of a public BL entry point (`BLG-01`, `BSC-01`), and move any business rule the Traditional screen enforced on the server into BL.
+
+## 10c. The fixed layer chain (`BLG-14`)
+The order is fixed and never changes: `_BL` consumes `_CS`; `_CW` consumes `_BL` only; `_Front_End` consumes `_CW` only. No module references a layer above it, and no module skips a layer (a `_CW` reading `_CS` entities or calling CS CRUD, or a `_Front_End` calling a BL action, is a violation even when it would be shorter). There is no relaxed mode for this rule.
+
+The `_BL` ↔ `_CW` contract is made of BL Structures only:
+- every input and output of a BL action the `_CW` calls is a Structure (or a basic type), defined in `_BL`;
+- no entity, entity record or list of entity records in those signatures, and no Structure that is a 1:1 copy of an entity: each Structure carries only the fields that screen or block needs;
+- the `_BL` maps entity records to Structures (`<Concept>_Map<From>To<To>`) before returning, and maps Structures to CRUD calls on the way in (`BLG-03`).
+
+When a `_CW` needs data that no BL action returns, add a BL read action with its own Structure; never add a CS reference to the `_CW`.
 
 ## 11. ODC notes
 ODC has no modules: the units are **apps** (Web, Mobile, Workflow, Agentic) and **libraries**. The same intent applies, with these differences (official *ODC for O11 developers*, *Service actions*, *Implement events*, *Use timers*):

@@ -33,6 +33,7 @@ Every rule has an ID, a severity and a check. Cite the ID in findings. IDs are s
 | BLG-10 | Major | Reads return purpose-built Structures; lists paged server-side with a capped `MaxRecords` and `TotalCount`; sort keys allow-listed (`DAT-04`) |
 | BLG-11 | Minor | Flow layout and labels: happy path straight down, If True down / False right, For Each cycle to the right, straight connectors routed with empty `Dummy` Assigns, guard clauses first; no default labels (`If1`, `Assign1`, `Aggregate1`); Ifs labelled as questions or Is/Has names; extract beyond ~20 nodes or 3 nested Ifs; laid out before merge when written through the MCP |
 | BLG-12 | Minor | Built-ins before loops before JavaScript: expression → System list action (`ListAny`, `ListAll`, `ListIndexOf`, `ListFilter`, `ListSort`, `ListDistinct`) → aggregate features → flow nodes; a For Each does work on items, never only searches or filters; two-value choices use `If()` in one Assign |
+| BLG-14 | Blocker | Fixed layer chain: BL → CS, CW → BL only, Front_End → CW only; no reverse, skipped or reordered reference. CW ↔ BL data only as purpose-built BL Structures; no entity or entity-record types (or 1:1 entity copies) in the signatures the CW calls (`HSE-01`, `HSE-03`, `DAT-04`) `[inv]` |
 | BLG-13 | Major | After **Convert to Reactive**, screen preparations become BL read actions behind data actions, and every server action the Reactive UI now calls gets the authorize → validate step of a public BL entry point (`BSC-01`) |
 
 ## BTX — Transactions, concurrency, idempotency (business-logic.md §5–7)

@@ -3,7 +3,7 @@ name: outsystems-backend-conventions
 description: Build, refactor, review and troubleshoot OutSystems server logic, entities, queries, transactions, integrations and background jobs in O11 or ODC. Includes SQL and inventory checks. Use for backend implementation; verify the platform and installed contracts before applying version-specific guidance.
 license: MIT
 metadata:
-  version: 1.5.0
+  version: 1.6.0
   updated: "2026-11-22"
   platform: OutSystems 11 (server side of Reactive Web, Mobile, Traditional Web) and ODC
   agent-independent: "true"
@@ -71,6 +71,8 @@ FOUNDATION  <Concept>_IS           Consumed REST/SOAP wrappers: auth, mapping, e
             <Name>_Lib             Business-agnostic helpers: logging, crypto, formatting, audit
 ```
 Dependencies always point down; a `_CS` never consumes BL, Sync, API or Eng (`ARC-01`, `ARC-10`, `HSE-01`). Full canvas rules are in the architecture skill.
+
+**Fixed layer chain (`BLG-14`, Blocker, no exceptions):** `_BL` consumes `_CS` → `_CW` consumes `_BL` only → `_Front_End` consumes `_CW` only. Never reversed, never skipped, never reordered: a `_CW` never references `_CS`, a `_Front_End` never references `_BL` or `_CS`. Data crosses the `_BL` ↔ `_CW` boundary only as BL **Structures** (inputs and outputs); no entity, entity record or entity identifier-wrapped record type in any `_BL` action signature the `_CW` calls, and no whole-entity Structure copied 1:1 from the entity.
 
 ## Step 0: establish context (before writing anything)
 1. **Platform**: O11 (which Platform Server version — `Is Secret` needs 11.25+) or ODC (no modules/Service Actions the same way: libraries and apps; see `references/business-logic.md` §8).

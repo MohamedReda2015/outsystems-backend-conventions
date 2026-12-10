@@ -2,6 +2,9 @@
 
 All notable changes to this skill. Rule IDs are stable: new rules get new numbers, retired rules are never reused.
 
+## 1.6.0 — 2026-12-10
+- New rule `BLG-14` (Blocker): the fixed layer chain BL → CS, CW → BL only, Front_End → CW only, never reversed, skipped or reordered; the CW ↔ BL contract uses purpose-built BL Structures only, with no entity or entity-record types in the signatures the CW calls. Added to SKILL.md, `references/business-logic.md` §10c and the review checklist.
+
 ## 1.5.0 — 2026-12-10
 - "Building backend logic" adds a cleanup step: after the work, delete every unused element and resolve every TrueChange warning in the modules you changed (public elements only after `getReferrers` shows no consumer), republish, and report any warning left with the reason.
 
